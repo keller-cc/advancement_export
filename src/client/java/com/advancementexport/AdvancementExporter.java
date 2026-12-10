@@ -7,7 +7,6 @@ import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.advancementexport.mixin.ClientAdvancementsAccessor;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -45,9 +44,8 @@ public final class AdvancementExporter {
 		}
 
 		ClientAdvancements advancements = connection.getAdvancements();
-		AdvancementTree tree = advancements.getTree();
-		Map<AdvancementHolder, AdvancementProgress> progressMap =
-				((ClientAdvancementsAccessor) advancements).advancementExport$getProgress();
+		AdvancementTree tree = advancements.tree();
+		Map<AdvancementHolder, AdvancementProgress> progressMap = advancements.progress();
 		RegistryOps<JsonElement> ops = RegistryOps.create(JsonOps.INSTANCE, connection.registryAccess());
 		AdvancementExportConfig config = AdvancementExportConfig.get();
 
@@ -99,7 +97,7 @@ public final class AdvancementExporter {
 		boolean isRecipe = id.getPath().startsWith("recipes/");
 
 		if (hasDisplay) {
-			boolean hidden = advancement.display().get().isHidden();
+			boolean hidden = advancement.display().get().hidden();
 			return config.includeHiddenAdvancements || !hidden;
 		}
 		return config.includeRecipeAdvancements && isRecipe;
@@ -110,12 +108,12 @@ public final class AdvancementExporter {
 
 		if (advancement.display().isPresent()) {
 			DisplayInfo display = advancement.display().get();
-			AdvancementType type = display.getType();
+			AdvancementType type = display.type();
 
-			addTextFields(entry, "title", display.getTitle());
-			addTextFields(entry, "description", display.getDescription());
+			addTextFields(entry, "title", display.title());
+			addTextFields(entry, "description", display.description());
 			entry.addProperty("frame", type.getSerializedName()); // task | goal | challenge
-			entry.addProperty("hidden", display.isHidden());
+			entry.addProperty("hidden", display.hidden());
 			DisplayInfo.CODEC.encodeStart(ops, display).result().ifPresent(element -> entry.add("display", element));
 		} else {
 			entry.addProperty("title", "");

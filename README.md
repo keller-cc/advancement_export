@@ -1,6 +1,6 @@
 # Advancement Export
 
-Fabric **客户端**模组（Minecraft **26.2**）。
+Fabric **客户端**模组（Minecraft **26.3**）。
 
 联机时客户端不会把成就进度写到本地。本模组用命令把当前客户端已同步的成就进度，以及界面上能看到的说明信息，导出为 JSON，方便查看和备份。
 
@@ -15,7 +15,7 @@ Fabric **客户端**模组（Minecraft **26.2**）。
 
 ## 安装
 
-1. 安装 [Fabric Loader](https://fabricmc.net/)（Minecraft 26.2）
+1. 安装 [Fabric Loader](https://fabricmc.net/)（Minecraft 26.3）
 2. 安装 [Fabric API](https://modrinth.com/mod/fabric-api)
 3. 将 `advancement_export-*.jar` 放入 `.minecraft/mods`
 
@@ -75,9 +75,9 @@ Fabric **客户端**模组（Minecraft **26.2**）。
 
 | 项目 | 版本 |
 |------|------|
-| Minecraft | 26.2 |
-| Fabric Loader | ≥ 0.19.3 |
-| Fabric API | 与 26.2 对应版本 |
+| Minecraft | 26.3 |
+| Fabric Loader | ≥ 0.20.1 |
+| Fabric API | 与 26.3 对应版本 |
 | Java（构建） | 25 |
 
 ## 构建
@@ -88,7 +88,7 @@ Fabric **客户端**模组（Minecraft **26.2**）。
 ./gradlew build
 ```
 
-产物：`build/libs/advancement_export-1.0.0.jar`
+产物：`build/libs/advancement_export-1.1.0.jar`
 
 ## License
 
